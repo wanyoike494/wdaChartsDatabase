@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Global Carbon Emissions Map (D3js)</title>
+    <style>
+        .bubble:hover {
+            stroke: #000;
+            stroke-width: 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4 font-sans">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-950 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+        <div class="mb-4">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white">CO2 Emissions Per Capita</h2>
+            <p class="text-xs text-slate-500">Metric tons per capita (Selected Countries - Bubble Chart Representation)</p>
+        </div>
+        
+        <div class="relative w-full flex justify-center">
+            <div id="chartContainer" class="w-full overflow-x-auto"></div>
+            <!-- Tooltip -->
+            <div id="tooltip" class="absolute bg-slate-850 text-white text-xs px-3 py-2 rounded-lg shadow-lg pointer-events-none opacity-0 border border-slate-700 transition-opacity duration-200"></div>
+        </div>
+    </div>
+
+    <script>
+        const dataset = {
+            children: [
+                { name: "Qatar", value: 35.6, color: "#ef4444" },
+                { name: "United States", value: 14.7, color: "#f97316" },
+                { name: "Saudi Arabia", value: 14.3, color: "#f97316" },
+                { name: "Australia", value: 13.9, color: "#f59e0b" },
+                { name: "Canada", value: 13.6, color: "#f59e0b" },
+                { name: "China", value: 7.6, color: "#eab308" },
+                { name: "Germany", value: 7.2, color: "#eab308" },
+                { name: "United Kingdom", value: 4.6, color: "#10b981" },
+                { name: "France", value: 4.2, color: "#10b981" },
+                { name: "Brazil", value: 2.1, color: "#22c55e" },
+                { name: "India", value: 1.8, color: "#22c55e" }
+            ]
+        };
+
+        const width = 500;
+        const height = 320;
+
+        const svg = d3.select("#chartContainer")
+            .append("svg")
+            .attr("width", width)
+            .attr("height", height)
+            .attr("class", "mx-auto");
+
+        const bubble = d3.pack(dataset)
+            .size([width, height])
+            .padding(4);
+
+        const nodes = d3.hierarchy(dataset)
+            .sum(d => d.value);
+
+        const node = svg.selectAll(".node")
+            .data(bubble(nodes).children)
+            .enter()
+            .append("g")
+            .attr("class", "node")
+            .attr("transform", d => `translate(${d.x},${d.y})`);
+
+        const tooltip = d3.select("#tooltip");
+
+        node.append("circle")
+            .attr("r", d => d.r)
+            .attr("class", "bubble")
+            .style("fill", d => d.data.color)
+            .style("opacity", 0.85)
+            .on("mouseover", function(event, d) {
+                d3.select(this).style("opacity", 1);
+                tooltip.transition().duration(100).style("opacity", 0.95);
+                tooltip.html(`<strong>${d.data.name}</strong><br/>Emissions: ${d.data.value} tons/capita`)
+                    .style("left", (d.x + 30) + "px")
+                    .style("top", (d.y - 10) + "px");
+            })
+            .on("mouseout", function() {
+                d3.select(this).style("opacity", 0.85);
+                tooltip.transition().duration(250).style("opacity", 0);
+            });
+
+        node.append("text")
+            .attr("dy", ".2em")
+            .style("text-anchor", "middle")
+            .text(d => d.data.name)
+            .attr("font-family", "sans-serif")
+            .attr("font-size", d => d.r / 3.8 < 8 ? 0 : d.r / 3.8)
+            .attr("fill", "#0f172a")
+            .attr("font-weight", "600")
+            .style("pointer-events", "none");
+
+        node.append("text")
+            .attr("dy", "1.3em")
+            .style("text-anchor", "middle")
+            .text(d => d.data.value)
+            .attr("font-family", "sans-serif")
+            .attr("font-size", d => d.r / 4 < 7 ? 0 : d.r / 4.2)
+            .attr("fill", "#334155")
+            .style("pointer-events", "none");
+    </script>
+</body>
+</html>

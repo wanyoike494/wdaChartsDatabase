@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WDA Charts Database | Interactive Visualizations for World Data Analysis</title>
+  <meta name="description"
+    content="A curated, searchable database of interactive charts, graphs, plots, and maps used in the World Data Analysis Project. Developed by Joseph Wanyoike Njoroge.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'Courier New', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;550;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body
+  class="min-h-full flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300">
+
+  <!-- Navigation Bar -->
+  <nav
+    class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md glass-panel">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+
+        <!-- Logo Branding -->
+        <div class="flex items-center gap-3">
+          <a href="#" class="flex items-center gap-2 group">
+            <span
+              class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-500 bg-clip-text text-transparent group-hover:opacity-85 transition-opacity">NJW
+              Code</span>
+            <span
+              class="hidden md:inline-block text-[10px] text-slate-400 dark:text-slate-500 font-mono tracking-widest uppercase border-l border-slate-200 dark:border-slate-800 pl-2">Charts
+              Database</span>
+          </a>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="hidden md:flex items-center gap-6">
+          <a href="https://www.worlddataanalysis.com" target="_blank" rel="noopener noreferrer"
+            class="text-sm font-semibold text-slate-650 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            World Data Analysis
+          </a>
+          <a href="https://www.wdafinance.com" target="_blank" rel="noopener noreferrer"
+            class="text-sm font-semibold text-slate-650 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            WDA Finance
+          </a>
+          <a href="https://www.wdaailabs.com" target="_blank" rel="noopener noreferrer"
+            class="text-sm font-semibold text-slate-650 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            WDA AI Labs
+          </a>
+          <a href="https://www.josephwanyoike.com" target="_blank" rel="noopener noreferrer"
+            class="text-sm font-semibold text-slate-650 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors border-l border-slate-200 dark:border-slate-800 pl-6">
+            Developer Portfolio
+          </a>
+        </div>
+
+        <!-- Utility Buttons (Theme Toggle & Mobile menu trigger) -->
+        <div class="flex items-center gap-3">
+
+          <!-- Dark/Light Theme Toggle -->
+          <button onclick="toggleTheme()" aria-label="Toggle Theme"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">
+            <!-- Light mode icon -->
+            <svg id="themeIconLight" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z" />
+            </svg>
+            <!-- Dark mode icon -->
+            <svg id="themeIconDark" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Filters Drawer Trigger -->
+          <button id="mobileFiltersBtn"
+            class="md:hidden flex items-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+            Filters
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header Section -->
+  <header
+    class="relative py-12 md:py-16 overflow-hidden border-b border-slate-100 dark:border-slate-900 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.05),transparent_50%)]"></div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+
+      <!-- Counter Tag -->
+      <span
+        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25 mb-4 animate-pulse">
+        Interactive Catalog
+      </span>
+
+      <!-- Title & Subtitle -->
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-4">
+        WDA Charts Database
+      </h1>
+      <p
+        class="text-sm sm:text-base md:text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
+        Discover and extract interactive data visualizations designed for the
+        <a href="https://www.worlddataanalysis.com" target="_blank" rel="noopener noreferrer"
+          class="text-blue-600 dark:text-blue-400 hover:underline">World Data Analysis Project</a>.
+        Filter by library, subject, subtopic, or type, and grab the code instantly.
+      </p>
+
+      <!-- Main Search Bar -->
+      <div class="relative max-w-xl mx-auto mb-4">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <input type="text" id="searchInput" placeholder="Search charts by name, topic, tags or library..."
+          class="w-full pl-11 pr-11 py-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 shadow-md transition-all">
+        <button id="clearSearchBtn"
+          class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hidden">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Active Filter Badges Container -->
+      <div id="activeFiltersContainer" class="flex flex-wrap justify-center gap-2 max-w-xl mx-auto mt-4 hidden">
+        <!-- JS generates active filter tags here -->
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Catalog Content Container -->
+  <main id="catalogSection" class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Sidebar Filter Panel -->
+      <aside id="sidebarContainer"
+        class="lg:col-span-3 fixed lg:sticky top-0 lg:top-24 left-0 h-full lg:h-auto w-80 lg:w-auto z-50 lg:z-0 bg-white dark:bg-slate-900 lg:bg-transparent dark:lg:bg-transparent p-6 lg:p-0 border-r border-slate-250 lg:border-none dark:border-slate-800 -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto lg:overflow-visible">
+
+        <!-- Mobile Sidebar Close Button -->
+        <div
+          class="flex lg:hidden items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-bold">Refine Charts</h2>
+          <button id="closeMobileFiltersBtn"
+            class="p-1 rounded-md text-slate-450 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="hidden lg:block text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              Filters</h2>
+            <button onclick="clearAllFilters()"
+              class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              Clear All
+            </button>
+          </div>
+
+          <!-- 1. Chart Library Accordion -->
+          <div
+            class="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleAccordion(this)"
+              class="w-full px-4 py-3 flex items-center justify-between font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-350 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              Chart Library
+              <svg class="w-4 h-4 transition-transform duration-300 accordion-icon rotate-180" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="px-4 pb-4 pt-1 space-y-2.5">
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Echarts" data-category="library"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">ECharts</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Chart Js" data-category="library"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Chart.js</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Plotly js" data-category="library"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Plotly.js</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="D3js" data-category="library"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">D3.js</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Google Charts" data-category="library"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Google
+                    Charts</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. WDA Subtopic Accordion -->
+          <div
+            class="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleAccordion(this)"
+              class="w-full px-4 py-3 flex items-center justify-between font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-350 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              WDA Subtopic
+              <svg class="w-4 h-4 transition-transform duration-300 accordion-icon rotate-180" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="px-4 pb-4 pt-1 space-y-2.5">
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Demographics" data-category="wdaSubtopic"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Demographics</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Geography" data-category="wdaSubtopic"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Geography</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Macroeconomics" data-category="wdaSubtopic"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Macroeconomics</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Import/Exports" data-category="wdaSubtopic"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Import
+                    / Exports</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Mining/Resources" data-category="wdaSubtopic"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Mining
+                    / Resources</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Finance" data-category="wdaSubtopic"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Finance</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Tourism" data-category="wdaSubtopic"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Tourism</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. Finance Accordion -->
+          <div
+            class="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleAccordion(this)"
+              class="w-full px-4 py-3 flex items-center justify-between font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-355 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              Finance Category
+              <svg class="w-4 h-4 transition-transform duration-300 accordion-icon" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="px-4 pb-4 pt-1 space-y-2.5 hidden">
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Stocks" data-category="finance"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Stocks</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Forex" data-category="finance"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Forex</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Crypto" data-category="finance"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Crypto</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 4. Subject Accordion -->
+          <div
+            class="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleAccordion(this)"
+              class="w-full px-4 py-3 flex items-center justify-between font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-355 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              Subject Area
+              <svg class="w-4 h-4 transition-transform duration-300 accordion-icon" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="px-4 pb-4 pt-1 space-y-2.5 hidden">
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Science" data-category="subject"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Science</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Space" data-category="subject"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Space</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Biology" data-category="subject"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Biology</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Chemistry" data-category="subject"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-655 dark:text-slate-300">Chemistry</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Physics" data-category="subject"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Physics</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Architecture" data-category="subject"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Architecture</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. Type of Chart Accordion -->
+          <div
+            class="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleAccordion(this)"
+              class="w-full px-4 py-3 flex items-center justify-between font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-350 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              Type of Chart
+              <svg class="w-4 h-4 transition-transform duration-300 accordion-icon rotate-180" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="px-4 pb-4 pt-1 space-y-2.5">
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Choropleth maps" data-category="chartType"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Choropleth
+                    maps</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Bar Charts" data-category="chartType"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-655 dark:text-slate-300">Bar
+                    Charts</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Pie Charts" data-category="chartType"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Pie
+                    Charts</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Line Charts" data-category="chartType"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-655 dark:text-slate-300">Line
+                    Charts</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 6. AI Accordion -->
+          <div
+            class="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm">
+            <button onclick="toggleAccordion(this)"
+              class="w-full px-4 py-3 flex items-center justify-between font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-355 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              AI Category
+              <svg class="w-4 h-4 transition-transform duration-300 accordion-icon animate-rotate" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="px-4 pb-4 pt-1 space-y-2.5 hidden">
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Chatbots" data-category="ai"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">Chatbots</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="LLMs" data-category="ai"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-650 dark:text-slate-300">LLMs</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Agents" data-category="ai"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-655 dark:text-slate-300">Agents</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+              <label class="flex items-center justify-between text-sm cursor-pointer select-none group">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" value="Coding Agents" data-category="ai"
+                    class="filter-checkbox rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <span
+                    class="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-slate-655 dark:text-slate-300">Coding
+                    Agents</span>
+                </span>
+                <span
+                  class="filter-count text-[10px] px-1.5 py-0.5 rounded font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600">0</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- Main Chart Catalog Grid Area -->
+      <section class="col-span-1 lg:col-span-9 space-y-6">
+
+        <!-- Grid Header Control Bar -->
+        <div
+          class="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between pb-4 border-b border-slate-200/85 dark:border-slate-800/85">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">
+              Data Visualizations
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Showing <span id="resultsCount" class="font-bold text-slate-800 dark:text-slate-200">0</span> results
+              matching criteria
+            </p>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-2 self-end sm:self-auto">
+            <span class="text-xs text-slate-400 dark:text-slate-500 font-semibold uppercase">Sort By:</span>
+            <select id="sortSelect"
+              class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400">
+              <option value="default">Default Order</option>
+              <option value="az">Name: A to Z</option>
+              <option value="za">Name: Z to A</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Card Grid -->
+        <div id="chartGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <!-- Dynamically populated from JS -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Interactive Live Preview Modal -->
+  <div id="previewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 dark:bg-black/80 backdrop-blur-sm modal-overlay animate-fade-in"
+    role="dialog" aria-modal="true">
+    <!-- Clickable backdrop to close -->
+    <div class="absolute inset-0 modal-overlay-bg"></div>
+
+    <div
+      class="relative w-full max-w-5xl h-[85vh] bg-white dark:bg-slate-900 rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl border border-slate-200/50 dark:border-slate-800/50 animate-fade-in">
+
+      <!-- Close Button -->
+      <button onclick="closeAllModals()" aria-label="Close Preview"
+        class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-350 transition-all shadow-md">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Left Viewport (Interactive Chart IFrame) -->
+      <div
+        class="flex-grow md:w-3/5 bg-slate-50 dark:bg-slate-950 border-r border-slate-100 dark:border-slate-800 flex flex-col min-h-0">
+        <div
+          class="flex items-center justify-between px-6 py-4 border-b border-slate-150 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest">Live Interactive
+              Preview</span>
+          </div>
+          <a id="previewExternalLink" href="#" target="_blank"
+            class="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+            Open in new tab
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+        <div class="flex-grow relative overflow-hidden">
+          <iframe id="previewIframe" src="about:blank" class="w-full h-full border-none bg-white"></iframe>
+        </div>
+      </div>
+
+      <!-- Right Metadata/Details Panel -->
+      <div class="md:w-2/5 p-6 md:p-8 flex flex-col justify-between overflow-y-auto bg-white dark:bg-slate-900 min-h-0">
+        <div class="space-y-6">
+          <div>
+            <h2 id="previewModalTitle" class="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mb-3">
+              Chart Title
+            </h2>
+            <p id="previewModalDesc" class="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Detailed chart description loaded dynamically.
+            </p>
+          </div>
+
+          <!-- Metadata Badges List -->
+          <div class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Visualization
+              Details</h3>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Library</span>
+                <span id="previewLibraryBadge"
+                  class="text-sm font-semibold text-slate-700 dark:text-slate-200">Echarts</span>
+              </div>
+              <div>
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Subtopic</span>
+                <span id="previewSubtopicBadge"
+                  class="text-sm font-semibold text-slate-700 dark:text-slate-200">Demographics</span>
+              </div>
+              <div id="previewFinancePanel" class="hidden">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Finance Option</span>
+                <span id="previewFinanceBadge" class="text-sm font-semibold text-slate-700 dark:text-slate-200">-</span>
+              </div>
+              <div id="previewSubjectPanel" class="hidden">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Subject</span>
+                <span id="previewSubjectBadge" class="text-sm font-semibold text-slate-700 dark:text-slate-200">-</span>
+              </div>
+              <div id="previewTypePanel" class="hidden">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Chart Type</span>
+                <span id="previewTypeBadge" class="text-sm font-semibold text-slate-700 dark:text-slate-200">-</span>
+              </div>
+              <div id="previewAiPanel" class="hidden">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">AI Category</span>
+                <span id="previewAiBadge" class="text-sm font-semibold text-slate-700 dark:text-slate-200">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags list -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Associated
+              Keywords</h3>
+            <div id="previewTagsContainer" class="flex flex-wrap gap-1.5">
+              <!-- tags load dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+          <button onclick="closeAllModals()"
+            class="flex-grow px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-250 rounded-xl text-xs font-semibold transition-colors text-center">
+            Dismiss
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Source Code Modal -->
+  <div id="codeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 dark:bg-black/85 backdrop-blur-sm modal-overlay animate-fade-in"
+    role="dialog" aria-modal="true">
+    <div class="absolute inset-0 modal-overlay-bg"></div>
+
+    <div
+      class="relative w-full max-w-4xl h-[75vh] bg-slate-900 text-slate-100 rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-slate-800 animate-fade-in">
+
+      <!-- Code Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <h2 id="codeModalTitle" class="text-sm font-mono font-semibold tracking-wider text-slate-200">
+            Source Code Viewer
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Copy Code button -->
+          <button id="copyCodeBtn" onclick="copyCodeToClipboard()"
+            class="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all shadow">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            Copy Code
+          </button>
+
+          <!-- Close button -->
+          <button onclick="closeAllModals()" aria-label="Close Code View"
+            class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 hover:text-slate-100 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Raw Code Display Container -->
+      <div
+        class="flex-grow overflow-auto p-6 bg-slate-950/70 code-container text-xs md:text-sm leading-relaxed text-slate-350">
+        <pre><code id="rawCodeBlock" class="block whitespace-pre select-all text-emerald-400 font-mono">Loading source code...</code></pre>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer
+    class="bg-slate-900 dark:bg-slate-950 text-slate-400 py-16 mt-16 border-t border-slate-800/80 relative z-10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Top Grid Section -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+        <!-- Author Profile Column -->
+        <div class="space-y-4">
+          <h4 class="text-white text-sm font-bold font-mono tracking-wider uppercase">Joseph Wanyoike Njoroge</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Lead Data Analyst for the WDA Project. Bridge between Economics, Financial Analytics (CIFA), Data Science
+            (Machine Learning), and Modern Computer Development.
+          </p>
+          <div class="text-[11px] text-slate-500 font-mono space-y-1">
+            <span class="block">Nairobi, Kenya • EAT Timezone</span>
+            <span class="block">Official Portfolio:
+              <a href="https://www.josephwanyoike.com" target="_blank" rel="noopener noreferrer"
+                class="text-blue-450 hover:underline">www.josephwanyoike.com</a>
+            </span>
+          </div>
+        </div>
+
+        <!-- Child Ventures links -->
+        <div class="space-y-4">
+          <h4 class="text-white text-sm font-bold font-mono tracking-wider uppercase">Parent Project Context</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            This database is a modular component of the <strong class="text-slate-300">World Data Analysis
+              Project</strong>, housing static plots generated across demographic and scientific channels.
+          </p>
+          <ul class="space-y-2 text-xs text-blue-500 dark:text-blue-400 font-semibold">
+            <li><a href="https://www.worlddataanalysis.com" target="_blank" rel="noopener noreferrer"
+                class="hover:underline flex items-center gap-1">World Data Analysis &rarr;</a></li>
+            <li><a href="https://www.wdafinance.com" target="_blank" rel="noopener noreferrer"
+                class="hover:underline flex items-center gap-1">WDA Finance Module &rarr;</a></li>
+            <li><a href="https://www.wdaailabs.com" target="_blank" rel="noopener noreferrer"
+                class="hover:underline flex items-center gap-1">WDA AI Laboratories &rarr;</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact details -->
+        <div class="space-y-4">
+          <h4 class="text-white text-sm font-bold font-mono tracking-wider uppercase">Contact Details</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <a href="tel:+254725455307" class="hover:text-white font-mono">+254 725 455 307</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <a href="mailto:email@josephwanyoike.com" class="hover:text-white font-mono">email@josephwanyoike.com</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206" />
+              </svg>
+              <a href="mailto:shjz.dev@gmail.com" class="hover:text-white font-mono">shjz.dev@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Social Networks directory -->
+        <div class="space-y-4">
+          <h4 class="text-white text-sm font-bold font-mono tracking-wider uppercase">Social Directory</h4>
+          <div class="flex flex-wrap gap-3 text-slate-400">
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/joseph-wanyoike-njoroge-a020a9207/" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn Profile"
+              class="p-2 bg-slate-800 hover:bg-[#0077b5] hover:text-white rounded-lg transition-colors shadow">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+            <!-- GitHub -->
+            <a href="https://github.com/wanyoike494" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub Repository"
+              class="p-2 bg-slate-800 hover:bg-black hover:text-white rounded-lg transition-colors shadow">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/+254725455307" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp chat"
+              class="p-2 bg-slate-800 hover:bg-[#25d366] hover:text-white rounded-lg transition-colors shadow">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.858-4.42 9.861-9.864.001-2.639-1.024-5.12-2.887-6.986-1.864-1.865-4.343-2.891-6.982-2.892-5.442 0-9.866 4.42-9.869 9.866-.001 1.79.471 3.535 1.365 5.067L1.93 20.6l4.717-1.446zm11.233-6.852c-.3-.15-1.771-.875-2.029-.969-.258-.094-.446-.14-.633.14-.187.281-.726.969-.889 1.157-.163.188-.327.21-.627.06-.3-.15-1.266-.467-2.41-1.485-.89-.794-1.49-1.775-1.665-2.075-.175-.3-.019-.462.131-.611.135-.134.3-.349.45-.524.15-.175.2-.299.3-.499.1-.2.05-.375-.025-.525-.075-.15-.633-1.527-.867-2.091-.228-.549-.479-.475-.633-.475-.164-.003-.353-.004-.543-.004-.19 0-.501.071-.762.349-.262.278-1.002.978-1.002 2.385 0 1.407 1.022 2.767 1.166 2.956.144.188 2.012 3.072 4.875 4.314.681.296 1.213.473 1.627.604.684.218 1.306.187 1.8.113.55-.082 1.771-.724 2.022-1.391.251-.667.251-1.238.176-1.391-.075-.153-.258-.243-.559-.393z" />
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/joseph.wanyoike.712" target="_blank" rel="noopener noreferrer"
+              aria-label="Facebook Profile"
+              class="p-2 bg-slate-800 hover:bg-[#1877f2] hover:text-white rounded-lg transition-colors shadow">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/wanyoike274/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram Profile"
+              class="p-2 bg-slate-800 hover:bg-[#c13584] hover:text-white rounded-lg transition-colors shadow">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Credits and Copyright -->
+      <div
+        class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          &copy; 2026 WDA Project. All Rights Reserved. Developed by
+          <a href="https://www.josephwanyoike.com" target="_blank" rel="noopener noreferrer"
+            class="text-slate-400 hover:text-white hover:underline font-semibold">Joseph Wanyoike Njoroge</a>.
+        </div>
+
+        <div
+          class="flex flex-wrap gap-4 justify-center sm:justify-end text-slate-500 font-mono text-[10px] tracking-wide uppercase">
+          <span>Inspired by <a href="https://www.visualcapitalist.com" target="_blank" rel="noopener noreferrer"
+              class="text-slate-400 hover:text-white hover:underline font-bold">Visual Capitalist</a></span>
+          <span class="hidden sm:inline-block">|</span>
+          <span>A division of <a href="https://www.worlddataanalysis.com" target="_blank" rel="noopener noreferrer"
+              class="text-slate-400 hover:text-white hover:underline font-bold">World Data Analysis</a></span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Core Javascript Loader -->
+  <script src="script.js"></script>
+</body>
+
+</html>

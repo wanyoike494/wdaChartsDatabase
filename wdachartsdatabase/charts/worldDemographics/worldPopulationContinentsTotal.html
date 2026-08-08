@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+    <title>World Population Continents Total</title>
+
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center">
+    <div class="w-full max-w-7xl px-8">
+        <div id="worldPopulationContinentsTotal" class=" mx-auto w-[560px] h-[420px] rounded-2xl bg-pink-100 shadow-xl"></div>
+    </div>
+
+    <script>
+        let chartDom = document.getElementById("worldPopulationContinentsTotal");
+        const mychart = echarts.init(chartDom);
+
+        const option = {
+            title: { 
+                text: 'World Population  Continents Total',
+                subtext: '2026 Total Population by Continents',
+                left: 'center', //other options include: right, center, 50 etc.
+                textStyle: {
+                    fontSize: 26,
+                    color: '#1d4ed8',
+                    fontWeight: 'bold'
+                },
+                subtextStyle: {
+                    fontSize: 13,
+                    color: '#2563eb',
+                    left: 'center'
+                }
+            },
+            tooltip: {  //tooltip appear when hovering
+                trigger: 'item' //other option is: axis
+            }, 
+            legend: {
+                bottom: 30
+            },
+            grid: {
+                top: 90, //Leaves 90px of space above the chart. Useful for the chart title or legend.
+                left: 50, //Leaves 50px on the left, usually for the Y-axis labels.
+                right: 30, //Leaves 30px on the right side of the chart
+                bottom: 70, //Leaves 70px below the chart, useful for X-axis labels, especially if they are long or rotated.
+                containLabel: true //Ensures that axis labels are included inside the chart's layout and don't get cut off.
+            },
+            xAxis: {
+                type: 'category', //other types include: value, time, log
+                data: [
+                    'Asia',
+                    'Africa',
+                    'Europe',
+                    'North America',
+                    'South America',
+                    'Australia/Oceania',
+                    'Antarctica'
+                ],
+                axisLabel: {
+                    interval: 0,
+                    rotate: 25
+                }
+            },
+            yAxis: {
+                type: 'value',
+                name: 'Popuation',
+                nameTextStyle: {
+                    color: '#2563eb',
+                    fontSize: 16,
+                    fontWeight: 'bold'
+                },
+                nameLocation: 'middle',
+                nameGap: 100, //moves the name from y axis line by 50 pixels
+                nameRotate: 90, //makes it rotate 90 degrees
+                axisLabel: { 
+                    formatter: function(value){ //Formats the tick numbers on the axis:
+                        return value.toLocaleString(); //converts raw numbers into formatted strings using local comma separators
+                    }
+                },
+                splitLine: { //adds dashed lines from the y axis across. helps compare values
+                    show: true,
+                    lineStyle: {
+                        type: 'dashed'
+                    }
+                }
+
+            },
+            series: [{
+                type: 'bar',
+                name: 'Population', //necessary if we want to see the legend
+                data: [
+                    4863327395,
+                    1584985258,
+                    741646655,
+                    621279953,
+                    440484431,
+                    47118994,
+                    0
+                ],
+                // label: {
+                //     show: true,
+                //     position: 'top',
+                //     formatter: function(params){                    this part puts the values for each at the top however its colliding
+                //         return params.value.toLocaleString();
+                //     }
+                // }
+            }],
+            itemStyle: { //this formats the bars themselves
+                color: '#2563eb',
+                borderRadius: [6,6,0,0]
+            },
+            emphasis: {
+                itemStyle: {
+                    color: '#1d4ed8' //the hovered item changes color
+                }
+            },
+            animationDuration: 1500,
+            animationEasing: 'cubicOut'
+        };
+
+        mychart.setOption(option);
+        window.addEventListener('resize', () => {
+            mychart.resize();
+        });
+    </script>
+</body>
+</html>

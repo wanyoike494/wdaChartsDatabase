@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>USD to EUR Exchange Rate</title>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl bg-white dark:bg-slate-950 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+        <div class="mb-4">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white">USD/EUR Currency Tracker</h2>
+            <p class="text-xs text-slate-500">Trailing 12 Months Exchange Rate Fluctuations</p>
+        </div>
+        <div class="relative h-80 w-full">
+            <canvas id="exchangeChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('exchangeChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jul 25', 'Aug 25', 'Sep 25', 'Oct 25', 'Nov 25', 'Dec 25', 'Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26', 'Jun 26'],
+                datasets: [{
+                    label: 'USD to EUR Rate',
+                    data: [0.92, 0.91, 0.89, 0.93, 0.94, 0.92, 0.91, 0.93, 0.92, 0.90, 0.89, 0.91],
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.05)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.35,
+                    pointBackgroundColor: '#4f46e5',
+                    pointRadius: 4,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#1e293b',
+                        padding: 10,
+                        titleFont: { size: 12 },
+                        bodyFont: { size: 13 },
+                        cornerRadius: 8,
+                        displayColors: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#64748b'
+                        }
+                    },
+                    y: {
+                        min: 0.85,
+                        max: 0.98,
+                        ticks: {
+                            color: '#64748b',
+                            stepSize: 0.02
+                        },
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.5)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

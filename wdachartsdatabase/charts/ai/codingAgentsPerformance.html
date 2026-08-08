@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Coding Agents Task Performance</title>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl bg-white dark:bg-slate-950 p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+        <div class="mb-4">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white">Coding Agents Benchmark Performance</h2>
+            <p class="text-xs text-slate-500">Completion rate percentages on SWE-bench tasks</p>
+        </div>
+        <div id="agentsChart" class="w-full h-80 bg-violet-50/50 rounded-2xl p-4"></div>
+    </div>
+
+    <script>
+        const chartDom = document.getElementById("agentsChart");
+        const myChart = echarts.init(chartDom);
+
+        const option = {
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            legend: {
+                data: ['Full Auto (Agentic)', 'Human-in-the-Loop'],
+                bottom: 0
+            },
+            grid: {
+                top: 40,
+                left: 30,
+                right: 30,
+                bottom: 40,
+                containLabel: true
+            },
+            xAxis: {
+                type: 'value',
+                boundaryGap: [0, 0.01],
+                max: 100
+            },
+            yAxis: {
+                type: 'category',
+                data: ['Devin (Cognition)', 'SWE-Agent (Princeton)', 'Antigravity (Deepmind)', 'Cursor Agent', 'OpenDevin']
+            },
+            series: [
+                {
+                    name: 'Full Auto (Agentic)',
+                    type: 'bar',
+                    data: [13.8, 18.2, 48.6, 21.0, 11.2],
+                    itemStyle: {
+                        color: '#6366f1',
+                        borderRadius: [0, 5, 5, 0]
+                    }
+                },
+                {
+                    name: 'Human-in-the-Loop',
+                    type: 'bar',
+                    data: [32.5, 38.0, 76.4, 45.2, 28.9],
+                    itemStyle: {
+                        color: '#a5b4fc',
+                        borderRadius: [0, 5, 5, 0]
+                    }
+                }
+            ]
+        };
+
+        myChart.setOption(option);
+        window.addEventListener('resize', () => {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>
